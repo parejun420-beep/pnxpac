@@ -28,6 +28,28 @@ Read this first: two separate failures
    cannot repair the Luraph blob. If the stack overflow survives the reorder,
    remove WaveShield.
 
+Step 0: look before you touch anything
+--------------------------------------
+Run this first. It only reads files and prints a report. It writes nothing.
+
+1. Copy this VPS-FIX folder to the VPS.
+2. Right-click RUN-CHECK-WAVESHIELD.bat and Run as administrator.
+   (or: powershell -ExecutionPolicy Bypass -File .\CHECK-WAVESHIELD-IMPACT.ps1)
+3. Read the three sections:
+   - Startup order: is WaveShield before or after other resources?
+   - Resources WaveShield touched: exact files and injected lines. These are
+     WaveShield's lines, not your own code.
+   - Build identity: SHA-256 of include.lua and whether it is the known
+     leaked FMA build.
+
+The order fix changes ONLY .cfg files (server.cfg and other cfg files). It
+does not edit, move, or delete any resource folder. It backs up every cfg it
+changes. It refuses to apply while FXServer is running.
+
+The removal fix does edit resource fxmanifest.lua files, but only to comment
+WaveShield's injected lines and restore .wsbak originals. It backs up every
+file first and moves WaveShield out instead of deleting it.
+
 The files are the leaked FMA/fma.wtf build. Its include.lua is a Luraph
 v14.4.2 blob and its anti-crack code can ban the player after the crash.
 Do not patch the blob, do not reuse its auth\license.txt, and do not run it
